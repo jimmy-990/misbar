@@ -1,0 +1,98 @@
+{
+  "data": "REAL - EPA AirData hourly, site 48-201-1039; train 2024, test 2025 (unseen)",
+  "spike_threshold_ppb_from_2024": 1.189,
+  "new_episode_warning": {
+    "3h": {
+      "quiet_hours_scored_2025": 6268,
+      "new_episode_rate": 0.035,
+      "AI": {
+        "ROC_AUC": 0.871,
+        "PR_AUC": 0.268,
+        "recall_at_5pct_false_alarms": 0.471,
+        "with_2024_threshold": {
+          "recall": 0.416,
+          "false_alarm_rate": 0.041
+        }
+      },
+      "baseline: benzene now": {
+        "ROC_AUC": 0.846,
+        "PR_AUC": 0.208,
+        "recall_at_5pct_false_alarms": 0.371
+      },
+      "alarm_threshold_from_2024_cv": 0.0319
+    },
+    "6h": {
+      "quiet_hours_scored_2025": 6232,
+      "new_episode_rate": 0.071,
+      "AI": {
+        "ROC_AUC": 0.816,
+        "PR_AUC": 0.294,
+        "recall_at_5pct_false_alarms": 0.305,
+        "with_2024_threshold": {
+          "recall": 0.295,
+          "false_alarm_rate": 0.047
+        }
+      },
+      "baseline: benzene now": {
+        "ROC_AUC": 0.797,
+        "PR_AUC": 0.251,
+        "recall_at_5pct_false_alarms": 0.277
+      },
+      "alarm_threshold_from_2024_cv": 0.1729
+    },
+    "12h": {
+      "quiet_hours_scored_2025": 6269,
+      "new_episode_rate": 0.148,
+      "AI": {
+        "ROC_AUC": 0.777,
+        "PR_AUC": 0.412,
+        "recall_at_5pct_false_alarms": 0.286,
+        "with_2024_threshold": {
+          "recall": 0.211,
+          "false_alarm_rate": 0.027
+        }
+      },
+      "baseline: benzene now": {
+        "ROC_AUC": 0.733,
+        "PR_AUC": 0.322,
+        "recall_at_5pct_false_alarms": 0.202
+      },
+      "alarm_threshold_from_2024_cv": 0.5514
+    }
+  },
+  "forecast_6h_MAE_ppb": {
+    "AI": 0.1998,
+    "persistence": 0.3056,
+    "same_hour_yesterday": 0.2517
+  },
+  "top_drivers_6h_warning": {
+    "wind_speed": 0.0971,
+    "wind_cos": 0.068,
+    "wind_speed_mean6": 0.0217,
+    "hour_cos": 0.0163,
+    "toluene": 0.0069,
+    "benzene_mean24": 0.0056,
+    "dow": 0.0052,
+    "benzene": 0.0036
+  },
+  "explanation_lifts_2024": {
+    "base_rate_6h": 0.133,
+    "sector": {
+      "S-SW": 0.27,
+      "NE-E": 1.66,
+      "NW-N": 1.98,
+      "SW-W": 0.72,
+      "N-NE": 3.02,
+      "E-SE": 0.33,
+      "W-NW": 1.5,
+      "SE-S": 0.23
+    },
+    "conditions": {
+      "high_bt_ratio": 2.26,
+      "benzene_rising": 2.55,
+      "recent_spike": 2.06,
+      "calm_wind": 2.15,
+      "night": 1.8
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "data": "REAL EPA 2025 (Deer Park), replayed hour by hour; model trained on 2024 only",
+  "hours_replayed": 8760,
+  "hours_scored_quiet": 6390,
+  "episodes": 93,
+  "episodes_warned_before_start": 0.849,
+  "median_lead_h": 5.0,
+  "lead_h_quartiles": [
+    3.0,
+    10.0
+  ],
+  "warning_onsets": 305,
+  "false_warning_onsets": 183,
+  "false_warnings_per_week": 3.51,
+  "share_of_hours_in_warning": 0.076,
+  "baseline_benzene_now_same_warning_time": {
+    "episodes_warned_before_start": 0.817,
+    "median_lead_h": 6.0,
+    "lead_h_quartiles": [
+      2.0,
+      10.0
+    ],
+    "warning_onsets": 331,
+    "false_warning_onsets": 220,
+    "false_warnings_per_week": 4.22,
+    "share_of_hours_in_warning": 0.077
+  },
+  "baseline_random_same_warning_time": {
+    "episodes_warned_before_start_mean_of_20": 0.672
+  },
+  "anomaly_events_2025": {
+    "zero_run": 132,
+    "missing": 68,
+    "ratio": 32,
+    "spike": 24,
+    "pattern": 14,
+    "drift": 6
+  },
+  "note": "A warning counts only if it came BEFORE the rise. Episodes with missing data before them are still counted."
+}
