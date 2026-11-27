@@ -1,0 +1,31 @@
+# Render Blueprint for MISBAR (web service on Render + database on Neon Postgres)
+# Render dashboard → New → Blueprint → pick this repo. It will ask for the values marked sync: false.
+services:
+  - type: web
+    name: misbar
+    runtime: python
+    region: frankfurt          # keep the SAME region as the Neon database (Neon: AWS Europe Central 1, Frankfurt)
+    plan: free                 # free sleeps after 15 min idle; switch to Starter on judging day so the first visit is instant
+    branch: main
+    # 1) install  2) create tables on Neon + load the demo simulation once (skipped if already loaded)
+    buildCommand: pip install -r requirements.txt && python init_db.py
+    startCommand: python server.py
+    healthCheckPath: /api/meta
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5          # tested with scikit-learn 1.9.1 + psycopg 3 (models were saved with 1.9.1)
+      - key: MISBAR_HOST
+        value: 0.0.0.0
+      - key: PYTHONUTF8
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DATABASE_URL      # Neon connection string: postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
+        sync: false
+      - key: GROQ_API_KEY      # chatbot free-text answers (optional: shortcuts and PDF reports work without it)
+        sync: false
+      - key: CHAT_MODEL
+        value: openai/gpt-oss-120b
+      - key: CHAT_FALLBACK_MODELS
+        value: qwen/qwen3.8-27b,openai/gpt-oss-20b
+      # Optional: to reload the demo data, add MISBAR_RESET_TOKEN with any NEW value (e.g. 2026-11-28) and redeploy.

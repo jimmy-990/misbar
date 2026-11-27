@@ -1,0 +1,11 @@
+# الخادم نفسه يشتغل بمكتبات بايثون الأساسية. هذي للمحاكاة والذكاء الاصطناعي.
+numpy>=1.24
+pandas>=2.0
+scikit-learn==1.9.1
+joblib>=1.3
+# مساعد مِسبار (misbar_chat/): ملفات PDF عربية + قراءة PDF من مكتبة المراجع. الاتصال بـ Groq بمكتبة بايثون الأساسية.
+reportlab>=5.0
+arabic-reshaper>=3.0
+python-bidi>=0.6
+pypdf>=5.0
+psycopg[binary]>=3.2  # Neon / Postgres (used only when DATABASE_URL is set)
